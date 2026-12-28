@@ -115,6 +115,7 @@ def publish(urls, out, token=''):
     if [e.text for e in ET.fromstring(xml).iter('{'+NS+'}loc')]!=sorted(urls):
         raise ValueError('Failed XML validation')
     (out/'sitemap-products.xml').write_bytes(xml+b'\n')
+    (out/'sitemap-products.txt').write_bytes(('\n'.join(sorted(urls)) + '\n').encode('utf-8'))
     meta = f'<meta name="google-site-verification" content="{token}">' if token else ''
     html = ('<!doctype html><html dir="rtl" lang="he"><meta charset="utf-8">'
             '<meta name="robots" content="noindex,follow">'+meta+
